@@ -23,6 +23,7 @@ public class NewsService {
     }
 
     public NewsResponseDTO getById(Long ID){
+        log.info("try to found news by id{}", ID);
         var newsModel = repository.findById(ID)
                 .orElseThrow(() -> new IllegalArgumentException("No news with this ID" + ID));
         return NewsResponseDTO.toDTO(newsModel);

@@ -4,6 +4,12 @@ services:
     container_name: sb_app
     ports:
       - "8080:8080"
+    healthcheck:
+      test: wget --no-verbose --tries=1 --spider http://localhost:8080/actuator/health || exit 1
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 5
     networks:
       - monitoring
 
@@ -32,7 +38,7 @@ services:
     image: grafana/grafana:latest
     restart: "no"
     ports:
-      - "3000:3000"
+      - "3333:3000"
     environment:
       GF_SECURITY_ADMIN_USER: admin
       GF_SECURITY_ADMIN_PASSWORD: admin
@@ -47,6 +53,30 @@ services:
       - prometheus
     networks:
       - monitoring
+
+
+  postgres:
+    image: postgres:17-alpine
+    restart: "no"
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres_secret
+      POSTGRES_DB: postgres
+    healthcheck:
+      test: pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB
+      interval: 10s
+      timeout: 5s
+      start_period: 10s
+      retries: 5
+    networks:
+      - monitoring
+
+volumes:
+  postgres_data:
 
 networks:
   monitoring:
