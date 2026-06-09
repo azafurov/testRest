@@ -5,6 +5,8 @@ import lombok.*;
 import org.hibernate.proxy.HibernateProxy;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 @Entity
@@ -16,14 +18,25 @@ import java.util.Objects;
 public class NewsModel {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long userId;
-    private String newsHead;
+    @Column(name = "news_id")
+    private Long newsId;
+
+    @Column(name = "news_headline")
+    private String newsHeadline;
+
+    @Column(name = "news_description")
     private String newsDescription;
-    private LocalDateTime dateTime;
+
+    @Column(name = "created_at")
+    private LocalDateTime createdAt;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "newsModel", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<CommentModel> commentEntities = new ArrayList<>();
 
     @PrePersist
     protected void time(){
-        dateTime = LocalDateTime.now();
+        createdAt = LocalDateTime.now();
     }
 
     @Override
@@ -40,7 +53,7 @@ public class NewsModel {
             return false;
         }
         NewsModel news = (NewsModel) o;
-        return getUserId() != null && Objects.equals(getUserId(), news.getUserId());
+        return getNewsId() != null && Objects.equals(getNewsId(), news.getNewsId());
     }
 
     @Override

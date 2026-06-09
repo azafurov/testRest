@@ -41,6 +41,9 @@ dependencies {
     testCompileOnly("org.projectlombok:lombok")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     testAnnotationProcessor("org.projectlombok:lombok")
+    implementation("org.mapstruct:mapstruct:1.7.0.Beta1")
+    annotationProcessor("org.mapstruct:mapstruct-processor:1.7.0.Beta1")
+    annotationProcessor("org.projectlombok:lombok-mapstruct-binding:0.2.0")
 }
 
 tasks.withType<Test> {

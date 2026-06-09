@@ -1,7 +1,8 @@
 package com.example.testrest.Service;
 
-import com.example.testrest.DTO.CreateNewsDTO;
-import com.example.testrest.DTO.NewsResponseDTO;
+import com.example.testrest.DTO.news.CreateNewsDTO;
+import com.example.testrest.DTO.news.NewsResponseDTO;
+import com.example.testrest.DTO.news.mapper.NewsModelMapper;
 import com.example.testrest.db.NewsModelJPARepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
@@ -15,23 +16,24 @@ import org.springframework.stereotype.Service;
 @Log4j2
 public class NewsService {
     private final NewsModelJPARepository repository;
+    private final NewsModelMapper mapper;
 
     public Page<NewsResponseDTO> getAllNews(Pageable pageable) {
         log.info("fetched all");
         return repository.findAll(pageable)
-                .map(NewsResponseDTO::toDTO);
+                .map(mapper::toNewsResponseDTO);
     }
 
     public NewsResponseDTO getById(Long ID){
         log.info("try to found news by id{}", ID);
         var newsModel = repository.findById(ID)
                 .orElseThrow(() -> new IllegalArgumentException("No news with this ID" + ID));
-        return NewsResponseDTO.toDTO(newsModel);
+        return mapper.toNewsResponseDTO(newsModel);
     }
 
     @Transactional
     public void CreateNews(CreateNewsDTO cr){
-        var News = CreateNewsDTO.toModel(cr);
+        var News = mapper.toEntityFromCreate(cr);
         repository.save(News);
     }
 

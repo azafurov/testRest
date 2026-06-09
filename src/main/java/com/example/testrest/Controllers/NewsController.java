@@ -1,7 +1,7 @@
 package com.example.testrest.Controllers;
 
-import com.example.testrest.DTO.CreateNewsDTO;
-import com.example.testrest.DTO.NewsResponseDTO;
+import com.example.testrest.DTO.news.CreateNewsDTO;
+import com.example.testrest.DTO.news.NewsResponseDTO;
 import com.example.testrest.Service.NewsService;
 import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Page;
